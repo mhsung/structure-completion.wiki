@@ -179,6 +179,7 @@ Run `render_evaluation` for rendering with new parameter values.<br>
 **[IMPORTANT]** Set true if one uses view plane 2D occlusion mask.<br>
 * param_view_plane_mask_proportion:<br>
 The view plane 2D occlusion mask is created so that this proportion of points are occluded more *AFTER* self-occlusion.<br>
+<br>
 
 
 ## Experiment result files
@@ -223,4 +224,3 @@ view_mask_assembly_bicycles_all.txt<br>
 view_mask_assembly_chairs_all.txt<br>
 view_mask_coseg_chairs_all.txt<br>
 view_mask_shapenet_tables_all.txt<br>
-
