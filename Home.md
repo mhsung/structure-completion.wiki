@@ -211,16 +211,17 @@ exp1_scan_chairs_all.txt<br>
 exp_coseg_chairs_N<br>
 
 `($cuboid-prediction)/experiments`<br>
-final3_assembly_airplanes_all.txt<br>
-final3_assembly_bicycles_all.txt<br>
-final3_assembly_chairs_all.txt<br>
-final3_coseg_chairs_all.txt<br>
-final3_shapenet_tables_all.txt<br>
+final3_assembly_airplanes_all<br>
+final3_assembly_bicycles_all<br>
+final3_assembly_chairs_all<br>
+final3_coseg_chairs_all<br>
+final3_shapenet_tables_all<br>
+test_scan_chairs<br>
 partial_coseg_chairs_N<br>
 
 Results with view plane mask with 30% proportion 2D occlusion:<br>
-view_mask_assembly_airplanes_all.txt<br>
-view_mask_assembly_bicycles_all.txt<br>
-view_mask_assembly_chairs_all.txt<br>
-view_mask_coseg_chairs_all.txt<br>
-view_mask_shapenet_tables_all.txt<br>
+view_mask_assembly_airplanes_all<br>
+view_mask_assembly_bicycles_all<br>
+view_mask_assembly_chairs_all<br>
+view_mask_coseg_chairs_all<br>
+view_mask_shapenet_tables_all<br>
