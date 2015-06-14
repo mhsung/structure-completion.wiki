@@ -136,3 +136,9 @@ The resulting files are created in the following directories:<br>
 `($cuboid-prediction)/output/assembly_exp1_($dataset_name)`<br>
 `($cuboid-prediction)/output/symm_detection_exp1_($dataset_name)`<br>
 `($cuboid-prediction)/output/baseline_exp1_($dataset_name)`<br>
+
+
+## Parameters
+
+
+## Experiment result files
