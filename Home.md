@@ -130,15 +130,97 @@ Run the command in the following `($exp_type)` order:<br>
 
 3. Generate HTML result pages<br>
 In `($cuboid-prediction)/python`, run the following command:<br>
-`./generate_all.sh  ../experiments/($dataset_name)/`<br><br>
+`./generate_all.sh  ../experiments/($dataset_name)/`<br>
+<br>
 The resulting files are created in the following directories:<br>
 `($cuboid-prediction)/output/exp1_($dataset_name)`<br>
 `($cuboid-prediction)/output/assembly_exp1_($dataset_name)`<br>
 `($cuboid-prediction)/output/symm_detection_exp1_($dataset_name)`<br>
 `($cuboid-prediction)/output/baseline_exp1_($dataset_name)`<br>
+<br>
+For generating paper figures, run the following command in `($cuboid-prediction)/python/figures`:<br>
+`./fig_N.py fig_N.txt`<br>
+Select examples and record in `fig_N.txt` files.<br>
+Tex files and relates image files are generated in `($cuboid-prediction)/report` and `($cuboid-prediction)/report/images`.<br>
+<br>
 
 
 ## Parameters
 
+The followings are remarkable parameters (can be set by adding in the `arguments.txt` file):<br>
+
+* occlusion_pose_filename:<br>
+**[IMPORTANT]** If this is set to "", random occlusion pose is generated based on `random_view_seed`.<br>
+* random_view_seed:<br>
+Seed number of random occlusion view generation.<br>
+* param_min_num_symmetric_point_pairs:<br>
+If the number of symmetric point pairs is less than this value, the symmetric point pairs are not considered in optimization.<br>
+* param_min_sample_point_confidence:<br>
+In the initial step, only points with confidence greater than this value are clustered. A lower value can be better when there are noise in the input points.<br>
+* param_sparse_neighbor_distance:<br>
+Point neighbor distance (in most cases).<br>
+* param_cuboid_split_neighbor_distance:<br>
+Point neighbor distance for splitting initial cuboids.<br>
+* param_occlusion_test_neighbor_distance:<br>
+Point neighbor distance for occlusion test.<br>
+* param_fusion_grid_size:<br>
+Voxel size for fusion.<br>
+* param_min_cuboid_overall_visibility:<br>
+If the overall visibility of the missing cuboid is greater than this value, it is considered as created in the visible area, and ignored.<br>
+* param_fusion_visibility_smoothing_prior:<br>
+MRF smoothing prior value for fusion. <br>
+* param_eval_min_neighbor_distance:<br>
+Minimum error value for accuracy/completeness rendering.<br>
+Run `render_evaluation` for rendering with new parameter values.<br>
+* param_eval_max_neighbor_distance:<br>
+Maximum error value for accuracy/completeness rendering.<br>
+Run `render_evaluation` for rendering with new parameter values.<br>
+* use_view_plane_mask:<br>
+**[IMPORTANT]** Set true if one uses view plane 2D occlusion mask.<br>
+* param_view_plane_mask_proportion:<br>
+The view plane 2D occlusion mask is created so that this proportion of points are occluded more *AFTER* self-occlusion.<br>
+
 
 ## Experiment result files
+`($shape2pose)/data/0_body/`, `($shape2pose)/data/1_input/`<br>
+assembly_airplanes<br>
+assembly_bicycles<br>
+assembly_chairs<br>
+coseg_chairs<br>
+shapenet_tables<br>
+scan_chairs<br>
+
+`($shape2pose)/scripts/examples`<br>
+assembly_airplanes_all.txt<br>
+assembly_bicycles_all.txt<br>
+assembly_chairs_all.txt<br>
+coseg_chairs_all.txt<br>
+shapenet_tables_all.txt<br>
+scan_chairs_all.txt<br>
+coseg_chairs_all_N_train.txt, coseg_chairs_all_N_test.txt<br>
+('N' is proportion of training mesh files).
+
+`($shape2pose)/data/3_trained/classifier`, `($shape2pose)/data/4_experiments`<br>
+exp1_cv_assembly_airplanes_all.txt<br>
+exp1_cv_assembly_bicycles_all.txt<br>
+exp1_cv_assembly_chairs_all.txt<br>
+exp1_cv_coseg_chairs_all.txt<br>
+exp1_cv_shapenet_tables_all.txt<br>
+exp1_scan_chairs_all.txt<br>
+exp_coseg_chairs_N<br>
+
+`($cuboid-prediction)/experiments`<br>
+final3_assembly_airplanes_all.txt<br>
+final3_assembly_bicycles_all.txt<br>
+final3_assembly_chairs_all.txt<br>
+final3_coseg_chairs_all.txt<br>
+final3_shapenet_tables_all.txt<br>
+partial_coseg_chairs_N<br>
+
+Results with view plane mask with 30% proportion 2D occlusion:<br>
+view_mask_assembly_airplanes_all.txt<br>
+view_mask_assembly_bicycles_all.txt<br>
+view_mask_assembly_chairs_all.txt<br>
+view_mask_coseg_chairs_all.txt<br>
+view_mask_shapenet_tables_all.txt<br>
+
