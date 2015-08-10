@@ -119,7 +119,7 @@ Run the command in the following `($exp_type)` order:<br>
     4) **symmetry_detection**: Run symmetry detection. Files are generated in `../experiments/($dataset_name)/symmetry_detection`<br>
         **[IMPORTANT]**<br>
         *BEFORE* this, run the following command in `($cuboid-prediction)/python`:<br>
-        `./batch_symmetry_detection.py ($exp_type) ($shape2pose)/data/1_input/($dataset_name)/off/ 
+        `./batch_symmetry_detection.py ($shape2pose)/data/1_input/($dataset_name)/off/ 
 ../experiments/($dataset_name)/`<br>
         Make sure that `binDir` variable in `./batch_symmetry_detection.py` is correctly set.
 
